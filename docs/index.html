@@ -12,7 +12,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Gains Gang">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
+<script>
+/* iPhone home-screen apps get their own storage and open the manifest's start_url, which drops the
+   personal ?u= code. On iOS, keep the code in the address and drop the manifest so "Add to Home Screen"
+   saves this exact personal link. */
+(function(){try{
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!ios)return;
+  var q=new URLSearchParams(location.search),c=q.get('u');
+  if(!c){try{c=localStorage.getItem('code');}catch(e){}}
+  if(c&&!q.get('u')){q.set('u',c);history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);}
+  var m=document.getElementById('mf');if(m)m.remove();
+}catch(e){}})();
+</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5.1.0/files/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
