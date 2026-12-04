@@ -288,6 +288,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 @media (max-width:620px){ .daytabs{align-self:stretch;display:flex} .daytabs button{flex:1 1 auto;padding:8px 4px;font-size:13px} .week{grid-template-columns:minmax(0,1fr)} .tabs{gap:2px} .tabs button{flex:1 1 auto;padding:8px 6px;font-size:13.5px} }
 
+.gate-code{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:6px}
+.gate-code label{font-weight:600;font-size:15px}
+.gate-code input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gate-code input:focus-visible{outline:2px solid var(--upper);outline-offset:2px}
+.gate-code .gate-err{color:var(--bad,#c0392b);font-size:14px}
+.gate-code .btn{align-self:flex-start}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.1.0/files/barlow-condensed-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.1.0/files/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.1.0/files/barlow-condensed-latin-800-normal.woff2) format('woff2')}
@@ -964,6 +970,12 @@ body.v2 .tabs{position:fixed}
     <h2 id="gate-h"></h2>
     <p id="gate-p"></p>
     <button type="button" class="btn" id="gate-retry" hidden>Try again</button>
+    <form class="gate-code" id="gate-code" hidden>
+      <label for="gate-in">Paste your link here</label>
+      <input id="gate-in" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://rmurphin.github.io/split-tracker/?u=…">
+      <p class="gate-err" id="gate-err" hidden>That doesn’t look like your personal link. Copy the whole link from Riley’s text and try again.</p>
+      <button type="submit" class="btn">Sign in</button>
+    </form>
   </div>
   <div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wel-h">
     <div class="welcome-card">
